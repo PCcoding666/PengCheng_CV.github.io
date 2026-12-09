@@ -36,3 +36,13 @@ read before touching the repo. Per-task instructions come separately; this is wh
 ## Safety
 - Work only within the files a task names. Don't touch config, deploy, or unrelated sections.
 - `npm run build` passing is the objective bar for "done."
+
+
+## Issue 流程
+
+1. **方案与复核**（`plan-proposed`）。方案写在 issue 正文。`issues: opened` 触发 `.github/workflows/issue-notify.yml` 通知 Grok Bot（secrets：`GROKBOT_ISSUE_WEBHOOK_URL`、`GROKBOT_ISSUE_WEBHOOK_AUTH`）。复核评论以 `<!-- grokbot:plan-review v1 verdict=… -->` 开头。指令见 `docs/agents/grok-bot-prompt.md`。
+2. **开工**（`in-progress`）。维护者回复「开工」后，从最新 `origin/main` 开分支，跑 `npm run build`（及 `npm run lint` 如适用），向 `main` 开 PR（`Closes #<n>`）。
+3. **审查**（`in-review`）。独立审查；有 CI 时等其通过。
+4. **合并**（`ready-to-merge`）。维护者确认后 squash 合并。Vercel 从 `main` 自动部署；本仓库不配置 `deploy-notify`（部署不在 GitHub Actions 里完成）。助手只做脚手架和供维护者私审的草稿；**已发布正文必须由 Peng Cheng 本人撰写或全文改写**，未经他审阅/改写并明确同意，不得把 AI 生成正文当作最终站点内容合并。
+
+阶段标签：`plan-proposed`、`in-progress`、`in-review`、`ready-to-merge`。
