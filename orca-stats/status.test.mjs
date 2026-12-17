@@ -47,3 +47,12 @@ test('public read / authorized bounded write; old writes do not replace the newe
  const read=await handle(request(),store,'test-secret',now);
  assert.equal(read.headers.get('access-control-allow-origin'),'*');assert.deepEqual(await read.json(),snapshot());
 });
+test('resampling is fresh but never independently attests process liveness',()=>{
+ const hosts={local:'mac',remotes:[]};
+ const view=state=>[{truncated:false,hostScope:{hostIds:['mac']},agents:[{orcaSessionId:'a',hostId:'mac',agent:'codex',updatedAt:now-900000,state}]}];
+ const running=aggregate(view('working'),hosts,now);
+ assert.equal(running.total,1);
+ assert.equal(snapshotState(running,now),'live');
+ assert.equal(snapshotState(running,now+121000),'stale');
+ assert.equal(aggregate(view('done'),hosts,now).total,0);
+});

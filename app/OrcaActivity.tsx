@@ -68,7 +68,7 @@ function Activity({ endpoint }: { endpoint: string }) {
     <section className="orca-activity" aria-label="Orca agent activity">
       <div className="orca-activity-heading">
         <span className={"orca-activity-dot" + (live ? " live" : "")} aria-hidden="true" />
-        <h2><T en="Agents running in Orca" zh="Orca 正在运行的 Agent" /></h2>
+        <h2><T en="Agents Orca reports as working" zh="Orca 报告正在运行的 Agent" /></h2>
         {live && <strong>{live.total}</strong>}
       </div>
       {live ? (
