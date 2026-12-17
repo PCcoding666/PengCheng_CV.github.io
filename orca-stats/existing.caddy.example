@@ -1,0 +1,14 @@
+# Insert INSIDE the existing PA site block, ahead of its fallback proxy.
+# This matcher never exposes anything else in the spool directory.
+handle /agent-stats.json {
+	@orcaNotRead not method GET HEAD
+	respond @orcaNotRead 405
+	root * /var/lib/orca-public-stats
+	rewrite * /orca.json
+	header {
+		Access-Control-Allow-Origin https://www.pccoding666.com
+		Cache-Control no-store
+		X-Content-Type-Options nosniff
+	}
+	file_server
+}
