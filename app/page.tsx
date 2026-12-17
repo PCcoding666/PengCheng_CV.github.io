@@ -1,3 +1,4 @@
+import OrcaActivity from "./OrcaActivity";
 import { Github, Linkedin, Twitter, Youtube } from "lucide-react";
 import BuildDetail from "./BuildDetail";
 
@@ -179,6 +180,7 @@ export default function Home() {
             Cloud&apos;s Tongyi (Qwen); on the side I build my own tools and
             document what breaks.
           </p>
+          <OrcaActivity />
         </section>
 
         {/* ── What I'm building ── */}

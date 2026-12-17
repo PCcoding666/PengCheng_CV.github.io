@@ -1,0 +1,10 @@
+name = "pc-orca-live-stats"
+main = "worker.mjs"
+compatibility_date = "2026-12-17"
+
+[durable_objects]
+bindings = [{ name = "LATEST", class_name = "OrcaLatest" }]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["OrcaLatest"]

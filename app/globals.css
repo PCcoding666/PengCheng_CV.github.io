@@ -430,3 +430,45 @@ a.entry-row:hover .track-role { color: var(--accent); }
 }
 .post-para { margin-bottom: 1rem; max-width: none; }
 .section-label a:hover { color: var(--accent); }
+
+.orca-activity {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--surface);
+}
+.orca-activity-heading, .orca-activity-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+}
+.orca-activity-heading h2 {
+  color: var(--text);
+  font: 500 0.95rem var(--sans);
+  margin: 0;
+}
+.orca-activity-heading strong {
+  color: var(--text);
+  font: 600 1.2rem var(--mono);
+}
+.orca-activity-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+.orca-activity-dot.live { background: var(--accent); }
+.orca-activity-tools {
+  list-style: none;
+  padding: 0;
+  margin: 0.65rem 0 0;
+}
+.orca-activity-meta {
+  margin: 0.45rem 0 0;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
